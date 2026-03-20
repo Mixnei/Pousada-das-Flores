@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      id="meta-description"
+      name="description"
+      content="Pousada charmosa com jardim florido, clima acolhedor e apresentacao clara dos quartos."
+    >
+    <title>Pousada das Flores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="home">
+    <div class="page-glow page-glow-left" aria-hidden="true"></div>
+    <div class="page-glow page-glow-right" aria-hidden="true"></div>
+    <div id="breeze" class="breeze-layer" aria-hidden="true"></div>
+    <div id="petals" class="petals-layer" aria-hidden="true"></div>
+    <div id="flower-burst" class="flower-burst" aria-hidden="true"></div>
+
+    <header class="hero-shell">
+      <nav class="topbar">
+        <a class="brand" href="#inicio">
+          <span class="brand-mark">Flor</span>
+          <span class="brand-copy">
+            <strong id="brand-name">Pousada das Flores</strong>
+            <small id="brand-tagline">Conforto, perfume de jardim e descanso leve</small>
+          </span>
+        </a>
+
+        <a id="nav-whatsapp" class="button button-soft" href="#quartos">
+          Ver quartos
+        </a>
+      </nav>
+
+      <section id="inicio" class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">Seu refugio florido</p>
+          <h1 id="hero-title">
+            Cinco quartos para escolher a hospedagem ideal.
+          </h1>
+          <p id="hero-text" class="hero-text">
+            Conheca as opcoes da Pousada das Flores, compare estilos e encontre o
+            quarto que combina com a sua viagem.
+          </p>
+
+          <ul id="hero-badges" class="badge-list">
+            <li>5 quartos disponiveis</li>
+            <li>Cafe da manha incluso</li>
+            <li>Wi-Fi em todos os quartos</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a id="hero-whatsapp" class="button button-primary" href="#quartos">
+              Ver quartos
+            </a>
+            <a class="button button-ghost" href="#quartos">
+              Ver quartos
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-photo">
+            <div id="hero-space-stack" class="hero-space-stack"></div>
+          </div>
+          <div class="hero-card-body">
+            <p class="card-kicker">Hospedagem aconchegante</p>
+            <p>
+              Cada quarto tem uma proposta propria, mas todos mantem a atmosfera
+              delicada da pousada com conforto, charme e atendimento acolhedor.
+            </p>
+
+            <ul class="hero-points">
+              <li>Cafe da manha incluso nas opcoes apresentadas</li>
+              <li>Espacos pensados para casal, familia ou grupo pequeno</li>
+              <li>Escolha facil entre os estilos de hospedagem</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="quartos" class="section section-light">
+        <div class="section-heading">
+          <p class="eyebrow">Quartos</p>
+          <h2>Veja os quartos disponiveis e compare a melhor opcao para a sua viagem</h2>
+          <p class="section-text">
+            O visitante encontra capacidade, estilo e principais comodidades em
+            poucos segundos, sem precisar adivinhar qual quarto combina melhor com
+            a viagem.
+          </p>
+        </div>
+
+        <div class="room-grid" id="rooms-grid"></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p id="footer-copy">
+        Pousada das Flores. Atendimento acolhedor e hospedagem com charme de jardim.
+      </p>
+    </footer>
+
+    <script>
+      window.siteContent = {
+        innName: "Pousada das Flores",
+        brandTagline: "Conforto, perfume de jardim e descanso leve",
+        home: {
+          eyebrow: "Seu refugio florido"
+        },
+        spaces: [
+          {
+            name: "Sala",
+            image: "assets/space-sala.jpeg",
+            imageAlt: "Sala de estar da pousada"
+          },
+          {
+            name: "Jardim",
+            image: "assets/space-jardim.jpeg",
+            imageAlt: "Jardim florido na pousada"
+          },
+          {
+            name: "Cantina",
+            image: "assets/space-cantina.jpeg",
+            imageAlt: "Area de refeicao da pousada"
+          },
+          {
+            name: "Garagem",
+            image: "assets/space-garagem.jpeg",
+            imageAlt: "Garagem da pousada"
+          },
+          {
+            name: "Jardim",
+            image: "assets/space-jardim-2.jpeg",
+            imageAlt: "Outro angulo do jardim da pousada"
+          },
+          {
+            name: "Jardim",
+            image: "assets/space-jardim-3.jpeg",
+            imageAlt: "Mais um angulo do jardim da pousada"
+          }
+        ],
+        rooms: [
+          {
+            name: "Quarto Lirio",
+            subtitle: "Suite com 3 camas",
+            theme: "lirio",
+            tag: "Mais versatil",
+            capacity: "3 camas",
+            image: "assets/room-lirio-beds.jpeg",
+            imageAlt: "Quarto Lirio com tres camas",
+            gallery: [
+              {
+                label: "Camas",
+                image: "assets/room-lirio-beds.jpeg",
+                imageAlt: "Quarto Lirio com tres camas"
+              },
+              {
+                label: "Outro angulo",
+                image: "assets/room-lirio-beds-alt.jpeg",
+                imageAlt: "Quarto Lirio em outro angulo"
+              },
+              {
+                label: "Banheiro",
+                image: "assets/room-lirio-bathroom.jpeg",
+                imageAlt: "Banheiro do Quarto Lirio"
+              }
+            ],
+            idealFor: "Ideal para familias pequenas ou amigas em viagem.",
+            highlights: ["Banheiro privativo", "Ar-condicionado", "Wi-Fi"],
+            description:
+              "Acomodacao com Wi-Fi, ar-condicionado e cafe da manha para uma estadia confortavel."
+          },
+          {
+            name: "Quarto Amarilis",
+            subtitle: "Quarto com 5 camas",
+            theme: "amarilis",
+            tag: "Melhor para grupos",
+            capacity: "5 camas",
+            image: "assets/room-amarilis-beds.jpeg",
+            imageAlt: "Quarto Amarilis com cinco camas",
+            gallery: [
+              {
+                label: "Camas",
+                image: "assets/room-amarilis-beds.jpeg",
+                imageAlt: "Quarto Amarilis com cinco camas"
+              },
+              {
+                label: "Banheiro",
+                image: "assets/room-amarilis-bathroom.jpeg",
+                imageAlt: "Banheiro do Quarto Amarilis"
+              }
+            ],
+            idealFor: "Pensado para familias maiores ou grupos em estadias curtas.",
+            highlights: ["Espaco amplo", "Ar-condicionado", "Wi-Fi"],
+            description:
+              "Espaco com ar-condicionado, Wi-Fi e cafe da manha."
+          },
+          {
+            name: "Quarto Jasmim",
+            subtitle: "Suite completa para casal",
+            theme: "jasmim",
+            tag: "Novo no site",
+            capacity: "Casal",
+            image: "assets/room-jasmim-bed.png",
+            imageAlt: "Quarto Jasmim com cama de casal",
+            gallery: [
+              {
+                label: "Cama",
+                image: "assets/room-jasmim-bed.png",
+                imageAlt: "Quarto Jasmim com cama de casal"
+              },
+              {
+                label: "Banheiro",
+                image: "assets/room-jasmim-bathroom.png",
+                imageAlt: "Banheiro do Quarto Jasmim"
+              }
+            ],
+            idealFor: "Ideal para casal que busca uma suite reservada com mais comodidades.",
+            highlights: ["TV", "Ar-condicionado", "Wi-Fi", "Estacionamento"],
+            description:
+              "Suite com TV, Wi-Fi, ar-condicionado, estacionamento e cafe da manha."
+          },
+          {
+            name: "Suite Casal",
+            subtitle: "Opcao reservada e confortavel",
+            theme: "neutro",
+            tag: "Novo no site",
+            capacity: "Casal",
+            placeholderText: "Fotos desta suite em breve",
+            idealFor: "Indicada para casal que prefere um ambiente mais reservado.",
+            highlights: ["Suite", "Ar-condicionado", "Wi-Fi"],
+            description:
+              "Suite ja disponivel para consulta. As fotos individuais serao adicionadas em breve."
+          },
+          {
+            name: "Quarto Violeta",
+            subtitle: "Opcao pratica e acolhedora",
+            theme: "violeta",
+            tag: "Mais intimista",
+            capacity: "2 camas",
+            image: "assets/room-violeta-beds.jpeg",
+            imageAlt: "Quarto Violeta com duas camas",
+            gallery: [
+              {
+                label: "Camas",
+                image: "assets/room-violeta-beds.jpeg",
+                imageAlt: "Quarto Violeta com duas camas"
+              },
+              {
+                label: "Banheiro",
+                image: "assets/room-violeta-bathroom.jpeg",
+                imageAlt: "Banheiro do Quarto Violeta"
+              }
+            ],
+            idealFor: "Boa escolha para casal ou dupla que busca praticidade.",
+            highlights: ["Ambiente acolhedor", "Ar-condicionado", "Wi-Fi"],
+            description:
+              "Quarto com ar-condicionado, Wi-Fi e cafe da manha."
+          }
+        ]
+      };
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
