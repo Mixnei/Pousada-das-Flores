@@ -1,7 +1,7 @@
 window.PousadaApp = window.PousadaApp || {};
 
 (function initializeRoomsModule(app) {
-  const { byId, isMobile } = app.shared;
+  const { buildWhatsAppUrl, byId, getContactConfig, isMobile, isReducedMotion } = app.shared;
   const roomCarouselStateByElement = new WeakMap();
   const roomCarouselStates = [];
   let roomCarouselObserver = null;
@@ -41,6 +41,34 @@ window.PousadaApp = window.PousadaApp || {};
     state.intervalId = null;
   }
 
+  function syncRoomCarouselToggle(state) {
+    if (!state?.toggle) {
+      return;
+    }
+
+    const action = state.isPaused ? "Reproduzir" : "Pausar";
+    const label = `${action} galeria de fotos: ${state.roomName}`;
+    state.toggle.dataset.paused = state.isPaused ? "true" : "false";
+    state.toggle.setAttribute("aria-label", label);
+    state.toggle.setAttribute("aria-pressed", state.isPaused ? "true" : "false");
+    state.toggle.title = label;
+  }
+
+  function setRoomCarouselPaused(state, isPaused) {
+    if (!state) {
+      return;
+    }
+
+    state.isPaused = isPaused;
+    syncRoomCarouselToggle(state);
+
+    if (state.isPaused) {
+      stopRoomCarousel(state);
+    } else {
+      startRoomCarousel(state);
+    }
+  }
+
   function hydrateRoomCarousel(state) {
     if (!state || state.isHydrated) {
       return;
@@ -53,7 +81,7 @@ window.PousadaApp = window.PousadaApp || {};
   }
 
   function startRoomCarousel(state) {
-    if (!state || state.intervalId || !state.isVisible || state.length < 2) {
+    if (!state || state.intervalId || state.isPaused || !state.isVisible || state.length < 2) {
       return;
     }
 
@@ -145,11 +173,18 @@ window.PousadaApp = window.PousadaApp || {};
 
           const indicators = document.createElement("div");
           indicators.className = "room-carousel-indicators";
+          indicators.setAttribute("role", "group");
+          indicators.setAttribute("aria-label", `Fotos de ${item.name}`);
+
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "room-carousel-toggle";
 
           item.gallery.forEach((entry, entryIndex) => {
             const slide = document.createElement("figure");
             slide.className = "room-slide";
             slide.dataset.active = entryIndex === 0 ? "true" : "false";
+            slide.setAttribute("aria-hidden", entryIndex === 0 ? "false" : "true");
 
             const image = document.createElement("img");
             image.className = "room-image";
@@ -176,12 +211,21 @@ window.PousadaApp = window.PousadaApp || {};
             const indicator = document.createElement("button");
             indicator.type = "button";
             indicator.className = "room-carousel-dot";
-            indicator.setAttribute("aria-label", `Mostrar ${entry.label}`);
+            indicator.setAttribute(
+              "aria-label",
+              `Mostrar ${entry.label}, foto ${entryIndex + 1} de ${item.gallery.length}, ${item.name}`
+            );
             indicator.setAttribute("aria-current", entryIndex === 0 ? "true" : "false");
+            indicator.setAttribute("aria-pressed", entryIndex === 0 ? "true" : "false");
             indicator.dataset.active = entryIndex === 0 ? "true" : "false";
 
             indicator.addEventListener("click", () => {
-              setActiveGalleryItem(entryIndex);
+              if (!roomCarouselState) {
+                return;
+              }
+
+              roomCarouselState.setActive(entryIndex);
+              setRoomCarouselPaused(roomCarouselState, true);
             });
 
             indicators.appendChild(indicator);
@@ -190,6 +234,7 @@ window.PousadaApp = window.PousadaApp || {};
           viewport.appendChild(track);
           media.appendChild(viewport);
           media.appendChild(indicators);
+          media.appendChild(toggle);
 
           const slides = Array.from(track.querySelectorAll(".room-slide"));
           const dots = Array.from(indicators.querySelectorAll(".room-carousel-dot"));
@@ -199,11 +244,15 @@ window.PousadaApp = window.PousadaApp || {};
             activeIndex = nextIndex;
             loadRoomGalleryImage(images[activeIndex]);
             slides.forEach((slide, slideIndex) => {
-              slide.dataset.active = slideIndex === activeIndex ? "true" : "false";
+              const isActive = slideIndex === activeIndex;
+              slide.dataset.active = isActive ? "true" : "false";
+              slide.setAttribute("aria-hidden", isActive ? "false" : "true");
             });
             dots.forEach((dot, dotIndex) => {
-              dot.dataset.active = dotIndex === activeIndex ? "true" : "false";
-              dot.setAttribute("aria-current", dotIndex === activeIndex ? "true" : "false");
+              const isActive = dotIndex === activeIndex;
+              dot.dataset.active = isActive ? "true" : "false";
+              dot.setAttribute("aria-current", isActive ? "true" : "false");
+              dot.setAttribute("aria-pressed", isActive ? "true" : "false");
             });
           };
 
@@ -213,13 +262,21 @@ window.PousadaApp = window.PousadaApp || {};
             images,
             intervalId: null,
             isHydrated: false,
+            isPaused: isReducedMotion.matches,
             isVisible: false,
             length: item.gallery.length,
+            roomName: item.name,
             setActive(nextIndex) {
               setActiveGalleryItem(nextIndex);
               this.activeIndex = activeIndex;
-            }
+            },
+            toggle
           };
+
+          toggle.addEventListener("click", () => {
+            setRoomCarouselPaused(roomCarouselState, !roomCarouselState.isPaused);
+          });
+          syncRoomCarouselToggle(roomCarouselState);
         } else {
           const image = document.createElement("img");
           image.className = "room-image";
@@ -296,12 +353,16 @@ window.PousadaApp = window.PousadaApp || {};
 
       const action = document.createElement("a");
       action.className = "button button-primary room-action";
-      action.textContent = "Reservar este quarto";
+      action.textContent = "Consultar disponibilidade";
       action.dataset.burstTheme = item.theme || "";
-      action.href = item.catalogUrl || "#quartos";
+      const { whatsappNumber } = getContactConfig();
+      const roomMessage =
+        item.whatsappMessage ||
+        `Ol\u00e1! Tenho interesse no ${item.name}. Pode me informar disponibilidade e valores?`;
+      action.href = buildWhatsAppUrl(whatsappNumber, roomMessage) || item.catalogUrl || "#quartos";
       action.target = "_blank";
       action.rel = "noopener noreferrer";
-      action.setAttribute("aria-label", `Reservar ${item.name} pelo WhatsApp`);
+      action.setAttribute("aria-label", `Consultar disponibilidade do ${item.name} pelo WhatsApp`);
 
       if (media) {
         article.appendChild(media);

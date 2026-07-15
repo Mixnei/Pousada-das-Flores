@@ -1,0 +1,22 @@
+{
+  "name": "Pousada das Flores",
+  "short_name": "Pousada das Flores",
+  "description": "Hospedagem acolhedora no Centro de Frutal, MG.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff8f3",
+  "theme_color": "#b94f6a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -57,7 +57,7 @@ window.PousadaApp = window.PousadaApp || {};
   function buildWhatsAppUrl(number, message) {
     const sanitizedNumber = String(number || "").replace(/\D/g, "");
     if (!sanitizedNumber) {
-      return "#quartos";
+      return "";
     }
 
     return `https://wa.me/${sanitizedNumber}?text=${encodeURIComponent(message)}`;

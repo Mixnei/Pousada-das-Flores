@@ -4,15 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-elem 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://*.googleusercontent.com https://*.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests;"
-    >
-    <meta
       id="meta-description"
       name="description"
       content="Hospede-se na Pousada das Flores em Frutal MG, no Centro, com caf&eacute; da manh&atilde;, Wi-Fi gratuito, estacionamento, ar-condicionado e quartos confort&aacute;veis. Reserve pelo WhatsApp."
     >
     <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="application-name" content="Pousada das Flores">
     <meta name="theme-color" content="#b94f6a">
     <meta
       name="keywords"
@@ -29,8 +26,10 @@
       property="og:description"
       content="Hospedagem acolhedora em Frutal MG com caf&eacute; da manh&atilde;, Wi-Fi, estacionamento e quartos climatizados."
     >
-    <meta property="og:image" content="https://pousadadasfloresfrutal.com.br/assets/space-jardim.jpeg">
-    <meta property="og:image:alt" content="Jardim e ambiente acolhedor da Pousada das Flores em Frutal MG">
+    <meta property="og:image" content="https://pousadadasfloresfrutal.com.br/assets/pousada-das-flores-frutal-capa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fachada e ambiente acolhedor da Pousada das Flores em Frutal MG">
     <meta property="og:url" content="https://pousadadasfloresfrutal.com.br/">
     <meta name="twitter:card" content="summary_large_image">
     <meta
@@ -41,12 +40,13 @@
       name="twitter:description"
       content="Hospedagem acolhedora com caf&eacute; da manh&atilde;, Wi-Fi, estacionamento, ar-condicionado e reserva pelo WhatsApp."
     >
-    <meta name="twitter:image" content="https://pousadadasfloresfrutal.com.br/assets/space-jardim.jpeg">
+    <meta name="twitter:image" content="https://pousadadasfloresfrutal.com.br/assets/pousada-das-flores-frutal-capa.jpg">
     <title>Pousada das Flores em Frutal MG | Caf&eacute; da Manh&atilde;, Wi-Fi e Estacionamento</title>
     <link rel="canonical" href="https://pousadadasfloresfrutal.com.br/">
-    <link rel="icon" type="image/png" href="assets/brand-logo.png">
-    <link rel="shortcut icon" type="image/png" href="assets/brand-logo.png">
-    <link rel="apple-touch-icon" href="assets/brand-logo.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <link
       rel="preload"
       as="image"
@@ -65,6 +65,15 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Pousada das Flores",
+        "alternateName": "Pousada das Flores Frutal",
+        "url": "https://pousadadasfloresfrutal.com.br/"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
         "@type": "Hotel",
         "name": "Pousada das Flores Frutal",
         "url": "https://pousadadasfloresfrutal.com.br/",
@@ -79,6 +88,7 @@
           "addressCountry": "BR"
         },
         "image": [
+          "https://pousadadasfloresfrutal.com.br/assets/pousada-das-flores-frutal-capa.jpg",
           "https://pousadadasfloresfrutal.com.br/assets/space-sala.jpeg",
           "https://pousadadasfloresfrutal.com.br/assets/space-jardim.jpeg",
           "https://pousadadasfloresfrutal.com.br/assets/room-jasmim-bed.jpg"
@@ -116,7 +126,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20260426-0215">
+    <link rel="stylesheet" href="styles.css?v=20260715-1">
   </head>
   <body data-page="home">
     <div class="page-glow page-glow-left" aria-hidden="true"></div>
@@ -129,7 +139,7 @@
         <div class="brand-block">
           <a class="brand" href="#inicio">
             <span class="brand-mark">
-              <img src="assets/brand-logo.webp" alt="Logo da Pousada das Flores" width="160" height="160">
+              <img src="assets/brand-logo.webp" alt="Logo da Pousada das Flores" width="160" height="160" decoding="async">
             </span>
             <span class="brand-copy">
               <strong id="brand-name">Pousada das Flores</strong>
@@ -228,6 +238,25 @@
     </header>
 
     <main>
+      <section class="trust-strip" aria-label="Destaques da pousada">
+        <div class="trust-strip-item">
+          <strong>Centro de Frutal</strong>
+          <span>Localiza&ccedil;&atilde;o pr&aacute;tica para trabalho ou passeio</span>
+        </div>
+        <div class="trust-strip-item">
+          <strong>Caf&eacute; incluso</strong>
+          <span>Mais conforto para come&ccedil;ar o dia tranquilo</span>
+        </div>
+        <div class="trust-strip-item">
+          <strong>Reserva r&aacute;pida</strong>
+          <span>Atendimento direto pelo WhatsApp</span>
+        </div>
+        <div class="trust-strip-item">
+          <strong>Quartos climatizados</strong>
+          <span>Op&ccedil;&otilde;es para casal, fam&iacute;lia e grupo</span>
+        </div>
+      </section>
+
       <section id="comodidades" class="section section-light section-amenities">
         <div class="section-heading section-heading-centered">
           <p class="eyebrow">Comodidades</p>
@@ -269,6 +298,50 @@
         </div>
       </section>
 
+      <section id="por-que-escolher" class="section conversion-section">
+        <div class="conversion-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Por que escolher</p>
+            <h2>Uma estadia simples de reservar e boa de chegar</h2>
+            <p class="section-text">
+              Para quem procura hospedagem em Frutal MG, a Pousada das Flores une
+              localiza&ccedil;&atilde;o no Centro, quartos confort&aacute;veis e atendimento direto para
+              confirmar disponibilidade sem complica&ccedil;&atilde;o.
+            </p>
+          </div>
+
+          <div class="conversion-grid">
+            <article class="conversion-card">
+              <span>01</span>
+              <h3>Atendimento direto</h3>
+              <p>Converse pelo WhatsApp para tirar d&uacute;vidas, consultar valores e combinar a reserva.</p>
+            </article>
+            <article class="conversion-card">
+              <span>02</span>
+              <h3>Fotos reais</h3>
+              <p>Ambientes e quartos aparecem no site para o h&oacute;spede ver melhor antes de chamar.</p>
+            </article>
+            <article class="conversion-card">
+              <span>03</span>
+              <h3>Conforto essencial</h3>
+              <p>Caf&eacute; da manh&atilde;, Wi-Fi, estacionamento e ar-condicionado ajudam na escolha.</p>
+            </article>
+          </div>
+
+          <div class="conversion-callout">
+            <p>Quer saber qual quarto atende melhor sua viagem?</p>
+            <a
+              class="button button-primary"
+              href="https://wa.me/5534992040844?text=Ol%C3%A1!%20Quero%20saber%20qual%20quarto%20combina%20melhor%20com%20minha%20estadia%20na%20Pousada%20das%20Flores."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="quartos" class="section section-light">
         <div class="section-heading">
           <p class="eyebrow">Quartos</p>
@@ -282,6 +355,36 @@
         <div class="room-grid" id="rooms-grid"></div>
       </section>
 
+      <section id="duvidas" class="section section-light faq-section">
+        <div class="section-heading">
+          <p class="eyebrow">D&uacute;vidas frequentes</p>
+          <h2>Informa&ccedil;&otilde;es que ajudam na reserva</h2>
+          <p class="section-text">
+            Respostas r&aacute;pidas para quem est&aacute; comparando pousadas em Frutal MG e quer
+            decidir com mais seguran&ccedil;a.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>O caf&eacute; da manh&atilde; est&aacute; incluso?</summary>
+            <p>Sim. A pousada destaca o caf&eacute; da manh&atilde; incluso como parte da hospedagem.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Tem ar-condicionado nos quartos?</summary>
+            <p>Sim. Os quartos contam com ar-condicionado para mais conforto durante a estadia.</p>
+          </details>
+          <details class="faq-item">
+            <summary>A pousada tem estacionamento?</summary>
+            <p>Sim. O estacionamento aparece entre as comodidades oferecidas aos h&oacute;spedes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como consulto disponibilidade e valores?</summary>
+            <p>Use qualquer bot&atilde;o de WhatsApp do site para falar direto com a pousada e informar datas, quantidade de pessoas e quarto desejado.</p>
+          </details>
+        </div>
+      </section>
+
     </main>
 
     <div class="sticky-mobile-cta" aria-label="A&ccedil;&otilde;es r&aacute;pidas para reserva">
@@ -292,7 +395,7 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        Reservar
+        Consultar
       </a>
       <a
         id="mobile-map"
@@ -310,7 +413,7 @@
         <div class="footer-column footer-brand">
           <div class="footer-brand-row">
             <span class="brand-mark footer-brand-mark">
-              <img src="assets/brand-logo.webp" alt="Logo da Pousada das Flores" width="160" height="160">
+              <img src="assets/brand-logo.webp" alt="Logo da Pousada das Flores" width="160" height="160" loading="lazy" decoding="async">
             </span>
             <div>
               <strong id="footer-brand-name">Pousada das Flores</strong>
@@ -384,13 +487,13 @@
       <span class="floating-whatsapp-label">WhatsApp</span>
     </a>
 
-    <script src="scripts/site-content.js?v=20260426-0235"></script>
-    <script src="scripts/shared.js?v=20260426-0235"></script>
-    <script src="scripts/button-effects.js?v=20260426-0200"></script>
-    <script src="scripts/hero.js?v=20260426-0225"></script>
-    <script src="scripts/rooms.js?v=20260426-0200"></script>
-    <script src="scripts/ambient.js?v=20260426-0200"></script>
-    <script src="scripts/content.js?v=20260426-0235"></script>
-    <script src="scripts/main.js?v=20260426-0200"></script>
+    <script src="scripts/site-content.js?v=20260715-1"></script>
+    <script src="scripts/shared.js?v=20260715-1"></script>
+    <script src="scripts/button-effects.js?v=20260715-1"></script>
+    <script src="scripts/hero.js?v=20260715-1"></script>
+    <script src="scripts/rooms.js?v=20260715-1"></script>
+    <script src="scripts/ambient.js?v=20260715-1"></script>
+    <script src="scripts/content.js?v=20260715-1"></script>
+    <script src="scripts/main.js?v=20260715-1"></script>
   </body>
 </html>

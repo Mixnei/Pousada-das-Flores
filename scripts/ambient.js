@@ -202,6 +202,20 @@ window.PousadaApp = window.PousadaApp || {};
     destroyPetals();
   }
 
+  function getPetalSizeScale() {
+    const sizeRoll = Math.random();
+
+    if (sizeRoll < 0.22) {
+      return randomBetween(0.54, 0.76);
+    }
+
+    if (sizeRoll < 0.82) {
+      return randomBetween(0.86, 1.16);
+    }
+
+    return randomBetween(1.28, 1.68);
+  }
+
   function createPetals() {
     const backLayer = byId("petals");
     if (!backLayer) {
@@ -214,6 +228,7 @@ window.PousadaApp = window.PousadaApp || {};
     const totalPetals = isMobile.matches ? 26 : 42;
     const frontPetalEvery = isMobile.matches ? 14 : 12;
     const frontPetalOffset = Math.floor(Math.random() * frontPetalEvery);
+    const giantPetalIndex = Math.floor(Math.random() * totalPetals);
 
     petalState.items = [];
     backLayer.replaceChildren();
@@ -221,19 +236,27 @@ window.PousadaApp = window.PousadaApp || {};
 
     for (let index = 0; index < totalPetals; index += 1) {
       const element = document.createElement("span");
-      const isFront = (index + frontPetalOffset) % frontPetalEvery === 0;
+      const isGiant = index === giantPetalIndex;
+      const isFront = isGiant || (index + frontPetalOffset) % frontPetalEvery === 0;
       const reactsToWind = Math.random() < 0.55;
-      const useFlowerAsset = index % 12 === 0;
+      const useFlowerAsset = !isGiant && index % 12 === 0;
       const depth = isFront ? randomBetween(1.04, 1.18) : randomBetween(0.82, 1.02);
-      const width = (useFlowerAsset ? randomBetween(78, 110) : randomBetween(34, 50)) * depth;
+      const sizeScale = useFlowerAsset ? randomBetween(0.82, 1.12) : getPetalSizeScale();
+      const width = isGiant
+        ? randomBetween(170, 230) * depth
+        : (useFlowerAsset ? randomBetween(78, 110) : randomBetween(34, 50)) *
+          sizeScale *
+          depth;
       const height = width * (useFlowerAsset ? 1 : randomBetween(1.18, 1.34));
-      const opacity = randomBetween(0.26, 0.54) * (isFront ? 1.12 : 0.94);
+      const opacity = isGiant
+        ? randomBetween(0.14, 0.22)
+        : randomBetween(0.26, 0.54) * (isFront ? 1.12 : 0.94);
       const hueShift = randomBetween(-8, 10);
       const petalAsset = useFlowerAsset
         ? burstAssets.flowers[Math.floor(Math.random() * burstAssets.flowers.length)]
         : burstAssets.petals[Math.floor(Math.random() * burstAssets.petals.length)];
 
-      element.className = `petal${isFront ? " petal-front" : ""}`;
+      element.className = `petal${isFront ? " petal-front" : ""}${isGiant ? " petal-giant" : ""}`;
       element.style.width = `${width}px`;
       element.style.height = `${height}px`;
       element.style.opacity = `${opacity}`;
@@ -243,22 +266,27 @@ window.PousadaApp = window.PousadaApp || {};
       (isFront ? frontLayer : backLayer).appendChild(element);
 
       petalState.items.push({
-        baseDrift: randomBetween(-6, 9),
-        baseFall: randomBetween(20, 38) * depth,
+        baseDrift: isGiant ? randomBetween(-3, 4) : randomBetween(-6, 9),
+        baseFall: (isGiant ? randomBetween(12, 17) : randomBetween(20, 38)) * depth,
         depth,
         element,
         height,
+        isGiant,
         phase: randomBetween(0, Math.PI * 2),
         reactsToWind,
         rotation: randomBetween(-25, 25),
-        spinBase: randomBetween(-28, 28),
-        spinVelocity: randomBetween(-16, 16),
-        swayAmplitude: randomBetween(18, 40) * depth,
-        swaySpeed: randomBetween(0.38, 0.88),
+        spinBase: isGiant ? randomBetween(-8, 8) : randomBetween(-28, 28),
+        spinVelocity: isGiant ? randomBetween(-5, 5) : randomBetween(-16, 16),
+        swayAmplitude: (isGiant ? randomBetween(52, 82) : randomBetween(18, 40)) * depth,
+        swaySpeed: isGiant ? randomBetween(0.24, 0.42) : randomBetween(0.38, 0.88),
         time: randomBetween(0, 12),
-        vx: randomBetween(-14, 14),
-        vy: randomBetween(16, 28),
-        windResistance: reactsToWind ? randomBetween(0.74, 1.02) : randomBetween(0.3, 0.58),
+        vx: isGiant ? randomBetween(-7, 7) : randomBetween(-14, 14),
+        vy: isGiant ? randomBetween(10, 16) : randomBetween(16, 28),
+        windResistance: isGiant
+          ? randomBetween(0.24, 0.42)
+          : reactsToWind
+            ? randomBetween(0.74, 1.02)
+            : randomBetween(0.3, 0.58),
         width,
         x: randomBetween(-80, viewportWidth + 40),
         y: randomBetween(-viewportHeight * 0.4, viewportHeight + 120)
